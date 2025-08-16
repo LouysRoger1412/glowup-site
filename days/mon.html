@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-page="day" data-day="mon">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlowUp – Monday</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="day" data-day="mon">
+  <header class="navbar">
+    <a class="logo" href="../index.html">GlowUp</a>
+    <nav>
+      <a href="../index.html">Week</a>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="hero">
+      <img src="" alt="">
+      <div class="hero-overlay">
+        <h2></h2>
+        <p></p>
+      </div>
+    </div>
+    <section class="timeline-section">
+      <h3>Timeline</h3>
+      <div class="timeline"></div>
+    </section>
+    <section class="meals-section">
+      <h3>Diet</h3>
+      <div class="meals"></div>
+    </section>
+    <section class="workout">
+      <h3>Workout</h3>
+      <table class="exercise-table">
+        <thead>
+          <tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th><th>Form Cues</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="warmup"></p>
+      <p class="cooldown"></p>
+    </section>
+    <section class="targets">
+      <div class="target-card" data-type="hydration">
+        <div class="ring-container">
+          <svg viewBox="0 0 36 36" class="ring">
+            <circle cx="18" cy="18" r="16" stroke="#e5ecf4" stroke-width="4" fill="none"></circle>
+            <circle cx="18" cy="18" r="16" class="fg" stroke="#0a73b7" stroke-width="4" fill="none" stroke-dasharray="100" stroke-dashoffset="0" stroke-linecap="round"></circle>
+          </svg>
+        </div>
+        <h4>Hydration</h4>
+        <p><span></span> target</p>
+      </div>
+      <div class="target-card" data-type="sleep">
+        <div class="ring-container">
+          <svg viewBox="0 0 36 36" class="ring">
+            <circle cx="18" cy="18" r="16" stroke="#e5ecf4" stroke-width="4" fill="none"></circle>
+            <circle cx="18" cy="18" r="16" class="fg" stroke="#0a73b7" stroke-width="4" fill="none" stroke-dasharray="100" stroke-dashoffset="0" stroke-linecap="round"></circle>
+          </svg>
+        </div>
+        <h4>Sleep</h4>
+        <p><span></span> target</p>
+      </div>
+    </section>
+  </main>
+  <div class="quick-actions">
+    <button aria-label="Mark items done">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.293 12.95l6.364-6.364 1.414 1.414-7.778 7.778-4.95-4.95 1.414-1.414 3.536 3.536z"/></svg>
+      <span>Done</span>
+    </button>
+    <button aria-label="Replace meal">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 5h2V3h2v2h2v2H8v2H6V7H4V5zm12 0v2h-2v2h-2V7h-2V5h2V3h2v2h2zM4 15v-2h2v-2h2v2h2v2H8v2H6v-2H4zm12 0h-2v2h-2v-2h-2v-2h2v-2h2v2h2v2z"/></svg>
+      <span>Replace</span>
+    </button>
+    <button aria-label="Swap exercise">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 4l-3 3h2v6h2V7h2l-3-3zm0 12l3-3h-2V7h-2v6H7l3 3z"/></svg>
+      <span>Swap</span>
+    </button>
+    <button aria-label="Add note">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 3h12a1 1 0 011 1v14l-4-4H4a1 1 0 01-1-1V4a1 1 0 011-1z"/></svg>
+      <span>Note</span>
+    </button>
+  </div>
+  <div class="glance-toggle" aria-label="Toggle today at a glance">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4l8 6-8 6V4z"/></svg>
+  </div>
+  <div class="glance-panel collapsed">
+    <h4>Today at a glance</h4>
+    <p class="stats">Loading…</p>
+    <h4>Nutrition</h4>
+    <p id="glance-nutrition">Loading…</p>
+    <h4>Workout</h4>
+    <p id="glance-workout">Loading…</p>
+  </div>
+  <script src="../script.js" defer></script>
+</body>
+</html>

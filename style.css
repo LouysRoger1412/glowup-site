@@ -1,0 +1,534 @@
+/*
+ * GlowUp Site Stylesheet
+ *
+ * A premium, responsive and accessible design built with a minimalist blue–white palette. Large, elegant typography
+ * and subtle micro‑interactions reinforce a sense of luxury and calm. The layout adapts gracefully across devices,
+ * making weekly planning effortless on desktop and mobile alike. Hover and active states are animated to give
+ * satisfying feedback without being distracting. Progress circles, bars and a collapsible summary panel are driven
+ * entirely by CSS and a sprinkling of JavaScript.
+ */
+
+/* CSS reset & base typography */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #0a2d4d;
+  background-color: #f5f8fc;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  animation: fadeIn 0.6s forwards ease-out;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0a2d4d;
+}
+
+/* Navigation styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0a73b7;
+  text-decoration: none;
+}
+
+.navbar nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: #0a2d4d;
+  font-size: 1rem;
+  position: relative;
+}
+
+.navbar nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #0a73b7;
+  transition: width 0.3s ease;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+/* Main container */
+.container {
+  flex: 1;
+  padding: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Week grid */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.day-card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.day-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
+
+.day-card .progress-ring {
+  width: 64px;
+  height: 64px;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.day-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.day-card .date {
+  font-size: 0.9rem;
+  color: #6b8499;
+  margin-bottom: 0.5rem;
+}
+
+.day-card .summary {
+  font-size: 0.85rem;
+  color: #3c5a72;
+}
+
+/* Progress ring style using SVG stroke dash */
+svg.ring {
+  transform: rotate(-90deg);
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero .hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  color: #ffffff;
+}
+
+.hero .hero-overlay h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero .hero-overlay p {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* Timeline */
+.timeline {
+  border-left: 2px solid #0a73b7;
+  margin-left: 1rem;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.timeline-item {
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.timeline-item::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background-color: #0a73b7;
+  border-radius: 50%;
+  position: absolute;
+  left: -1.6rem;
+  top: 0.2rem;
+}
+
+.timeline-item .time {
+  font-weight: bold;
+  color: #0a73b7;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-item .desc {
+  color: #3c5a72;
+  font-size: 0.95rem;
+}
+
+.timeline-item input[type=checkbox] {
+  margin-right: 0.5rem;
+  transform: scale(1.2);
+  accent-color: #0a73b7;
+}
+
+/* Meals */
+.meals {
+  margin-top: 2rem;
+}
+
+.meal-card {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.meal-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+.meal-card img:hover {
+  filter: brightness(0.85);
+}
+
+.meal-card .meal-content {
+  padding: 1rem 1.5rem;
+}
+
+.meal-card h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.macro-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.macro-item {
+  margin-right: 1.25rem;
+  font-size: 0.85rem;
+  color: #0a2d4d;
+}
+
+.ingredients {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: #3c5a72;
+}
+
+.prep {
+  font-size: 0.85rem;
+  color: #6b8499;
+}
+
+/* Workout */
+.workout {
+  margin-top: 2rem;
+}
+
+.workout h3 {
+  margin-bottom: 1rem;
+}
+
+.exercise-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.exercise-table th, .exercise-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e5ecf4;
+}
+
+.exercise-table th {
+  background-color: #f0f4fa;
+  color: #0a2d4d;
+  font-weight: 600;
+}
+
+.exercise-table td {
+  color: #3c5a72;
+}
+
+/* Hydration & Sleep */
+.targets {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.target-card {
+  flex: 1 1 200px;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.target-card .ring-container {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.target-card .ring-container svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.target-card h4 {
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  color: #0a2d4d;
+}
+
+.target-card p {
+  font-size: 0.85rem;
+  color: #3c5a72;
+}
+
+/* Quick actions bar */
+.quick-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.5rem 0;
+  z-index: 1000;
+}
+
+.quick-actions button {
+  background: none;
+  border: none;
+  color: #0a73b7;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.quick-actions button:hover {
+  color: #0a2d4d;
+}
+
+.quick-actions svg {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 0.25rem;
+}
+
+/* Today at a glance panel */
+.glance-panel {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background-color: #ffffff;
+  border-radius: 0.75rem 0 0 0.75rem;
+  box-shadow: -4px 0 8px rgba(0,0,0,0.05);
+  padding: 1rem;
+  width: 260px;
+  max-height: 80vh;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.glance-panel.collapsed {
+  transform: translateX(100%) translateY(-50%);
+}
+
+.glance-toggle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background-color: #0a73b7;
+  color: #ffffff;
+  border-radius: 0.75rem 0 0 0.75rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  z-index: 1100;
+  transition: background-color 0.3s ease;
+}
+
+.glance-toggle:hover {
+  background-color: #084b7c;
+}
+
+.glance-panel h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  color: #0a2d4d;
+}
+
+.glance-panel .stats {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #3c5a72;
+}
+
+/* Weekly summary section */
+.weekly-summary {
+  margin-top: 2rem;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  padding: 1.5rem;
+}
+
+.weekly-summary h3 {
+  margin-bottom: 1rem;
+  color: #0a2d4d;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.badge {
+  background-color: #e5f1fa;
+  color: #0a73b7;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Lightbox overlay */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+  .day-card {
+    padding: 1rem;
+  }
+  .hero .hero-overlay h2 {
+    font-size: 1.5rem;
+  }
+  .hero .hero-overlay p {
+    font-size: 0.9rem;
+  }
+  .glance-panel {
+    width: 220px;
+  }
+}
